@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Send, MapPin, Phone, Mail, Calendar } from "lucide-react";
+import { Send, MapPin, Phone, Mail, Calendar, Loader2 } from "lucide-react";
+import { useContactForm } from "@/hooks/useContactForm";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -13,11 +14,21 @@ const ContactSection = () => {
     project: "",
     message: ""
   });
+  
+  const { submitContact, isSubmitting } = useContactForm();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", formData);
+    const result = await submitContact(formData);
+    
+    if (result.success) {
+      setFormData({
+        name: "",
+        email: "",
+        project: "",
+        message: ""
+      });
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -113,10 +124,15 @@ const ContactSection = () => {
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="w-full bg-primary hover:bg-primary-glow shadow-glow hover:shadow-intense transition-all duration-300"
+                  disabled={isSubmitting}
+                  className="w-full bg-primary hover:bg-primary-glow shadow-glow hover:shadow-intense transition-all duration-300 disabled:opacity-50"
                 >
-                  <Send className="w-5 h-5 mr-2" />
-                  Send Message
+                  {isSubmitting ? (
+                    <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  ) : (
+                    <Send className="w-5 h-5 mr-2" />
+                  )}
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>

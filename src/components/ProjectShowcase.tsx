@@ -63,9 +63,9 @@ const ProjectShowcase = () => {
             <Card 
               key={project.id}
               className={`
-                group relative overflow-hidden bg-card/50 backdrop-blur-sm border-primary/20
-                transition-all duration-500 hover:border-primary hover:shadow-glow
-                ${hoveredProject === project.id ? 'scale-[1.02]' : ''}
+                group relative overflow-hidden bg-card backdrop-blur-sm border-primary/20
+                transition-all duration-500 hover:border-primary hover:shadow-glow hover:bg-card/80
+                ${hoveredProject === project.id ? 'scale-[1.02] border-primary shadow-glow' : ''}
               `}
               onMouseEnter={() => setHoveredProject(project.id)}
               onMouseLeave={() => setHoveredProject(null)}

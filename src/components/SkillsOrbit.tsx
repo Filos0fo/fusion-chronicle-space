@@ -99,9 +99,9 @@ const SkillsOrbit = () => {
 
                   {/* Skill orb */}
                   <div className={`
-                    relative z-10 w-24 h-24 bg-card border-2 rounded-full flex items-center justify-center
+                    relative z-10 w-24 h-24 bg-card backdrop-blur-sm border-2 rounded-full flex items-center justify-center
                     transition-all duration-300 hover:scale-110 group-hover:shadow-glow
-                    ${selectedSkill === index ? 'border-primary shadow-intense scale-110' : 'border-primary/30'}
+                    ${selectedSkill === index ? 'border-primary shadow-intense scale-110 bg-primary/10' : 'border-primary/30 hover:border-primary/50'}
                   `}>
                     <skill.icon className={`
                       w-8 h-8 transition-colors duration-300

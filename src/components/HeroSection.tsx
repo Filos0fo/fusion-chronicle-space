@@ -16,7 +16,7 @@ const HeroSection = () => {
       } else {
         clearInterval(timer);
       }
-    }, 100);
+    }, 75);
 
     return () => clearInterval(timer);
   }, []);

@@ -64,6 +64,8 @@ export default {
 				'holographic': 'var(--gradient-holographic)',
 				'aurora': 'var(--gradient-aurora)',
 				'glow': 'var(--gradient-glow)',
+				'subtle': 'var(--gradient-subtle)',
+				'card': 'var(--gradient-card)',
 			},
 			boxShadow: {
 				'glow': 'var(--shadow-glow)',
